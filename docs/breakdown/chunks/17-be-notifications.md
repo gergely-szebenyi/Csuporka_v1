@@ -1,0 +1,42 @@
+# Backend reminders & push
+
+| | |
+|---|---|
+| ID | `be-notifications` |
+| Area | Backend (Spring Boot) |
+| Size | M |
+| Wave | 5 |
+| Depends on | `be-planner` |
+| Unlocks | `app-integration` |
+
+## Goal
+Device token registry, notification preferences (time, default 10:00, timezone), scheduler that finds users whose current 7-day window has an empty day at their reminder time, FCM sender.
+
+## In scope
+- Device token registry (per user, multiple devices)
+- Notification preferences: enabled, time (default 10:00), timezone
+- Scheduler: at each user's reminder time, check whether the current 7-day window has an empty day
+- FCM sender (APNs via FCM)
+
+## Out of scope
+- Client push handling (`app-notifications`)
+
+## Builds on
+- Plan data from `be-planner`
+
+## Provides
+- Working reminder pipeline
+
+## Done when
+- Scheduler tests cover the incomplete-week rule and timezones
+- A reminder reaches a test device via FCM from staging
+
+## Decisions from the breakdown
+- Server push via FCM
+- Rule considers the whole current 7-day period, not just tomorrow
+
+## Open questions for the deep-dive session
+- Scheduler mechanism (Spring @Scheduled vs. Quartz/db-lock) for a single VPS instance
+- Firebase service account handling
+- Stale token cleanup
+- Exact definition of 'current 7-day period' (today + 6?)

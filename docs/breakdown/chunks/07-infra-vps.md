@@ -1,0 +1,49 @@
+# VPS infrastructure & manual deployment
+
+| | |
+|---|---|
+| ID | `infra-vps` |
+| Area | Infrastructure (VPS) |
+| Size | M |
+| Wave | 2 |
+| Depends on | `be-scaffolding` |
+| Unlocks | `app-integration` |
+
+## Goal
+VPS provisioning, Docker runtime, reverse proxy with TLS, staging and production environments, Supabase databases per environment, secrets handling, backups, documented manual deploy script.
+
+## In scope
+- Provision and harden the VPS (users, firewall, updates)
+- Docker runtime; reverse proxy with TLS (domain + certificates)
+- Staging and production environments side by side
+- Supabase projects/databases per environment, connection config
+- Secrets handling
+- Database backup approach
+- Documented manual deploy script (build, ship, migrate, restart, rollback)
+
+## Out of scope
+- Automated CD (excluded)
+- Store release of the app (excluded)
+
+## Builds on
+- Deployable backend artifact from `be-scaffolding`
+
+## Provides
+- Reachable HTTPS staging and production backends
+- A repeatable deploy routine used by every backend chunk
+
+## Done when
+- Scaffolded backend deployed to staging and production via the script; health endpoint reachable over HTTPS
+- Rollback procedure tested once
+
+## Decisions from the breakdown
+- Custom VPS, no cloud host
+- Staging + production
+- Manual deploy script instead of CD
+
+## Open questions for the deep-dive session
+- VPS provider and size
+- Domain names for staging/prod
+- Reverse proxy choice (Caddy, nginx, Traefik)
+- Supabase plan, connection pooling, backups (Supabase-managed vs. own dumps)
+- Monitoring/alerting for the VPS

@@ -1,0 +1,42 @@
+# Backend households, invites & account deletion
+
+| | |
+|---|---|
+| ID | `be-households` |
+| Area | Backend (Spring Boot) |
+| Size | M |
+| Wave | 6 |
+| Depends on | `be-shopping` |
+| Unlocks | `app-integration` |
+
+## Goal
+Create household, QR invite tokens, join with merge of recipes, plan and shopping list into the target household, household info for profile, account deletion with cleanup.
+
+## In scope
+- Create household (making the user's household explicit)
+- QR invite tokens: generate, validate
+- Join: move user and merge recipes, plan and shopping list into the target household
+- Household info and members for profile
+- Account deletion with cleanup of user data and tokens
+
+## Out of scope
+- Leaving a household (excluded)
+
+## Builds on
+- Users/households from `be-auth`; recipes, plan and shopping list tables (via `be-shopping` chain)
+
+## Provides
+- Complete household lifecycle and account deletion
+
+## Done when
+- Integration tests: create, invite, join-with-merge (recipes, plan, list), account deletion
+
+## Decisions from the breakdown
+- Recipes merge on join; household shares one plan; no leaving
+- Account deletion in scope (App Store)
+
+## Open questions for the deep-dive session
+- Plan merge rule when both households have meals on the same day
+- What happens to household data when the last member deletes their account
+- Invite token lifetime and reuse
+- Can a member of a multi-person household join another?
