@@ -37,9 +37,9 @@ Profile screen with personal and household info, create household, generate invi
 ## Decisions from the breakdown
 - No automatic household on registration (user-visible); leaving not possible
 - Account deletion required for App Store
+- Joining is only offered to a solo user (Profile 6.1). A member of a shared household sees no "join another household" entry (decided 2026-12-06 in design review)
 
 ## Open questions for the deep-dive session
 - QR scanning library per platform; QR generation library
 - Invite expiry/one-time use
-- Joining when already in a non-personal household
 - What the user sees about merge conflicts
