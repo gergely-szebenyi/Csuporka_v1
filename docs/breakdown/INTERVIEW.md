@@ -42,3 +42,8 @@
 
 ## Phase 5–6 — Files
 - Wrote 20 chunk files, OVERVIEW.md, graph.html (2026-12-05).
+
+## Revision — 2026-12-06: repo layout
+- User wants to develop the backend in IntelliJ IDEA and the mobile apps in Android Studio.
+- Changed from one multi-module Gradle build to **three separate Gradle builds in one repo**: `contract/`, `backend/`, `mobile/`. `backend/` and `mobile/` include `contract/` as a composite build (`includeBuild("../contract")`). One shared version catalog at `gradle/libs.versions.toml`.
+- Monorepo and shared-Kotlin contract decisions unchanged. Updated OVERVIEW, chunks 01–03 and graph.json.

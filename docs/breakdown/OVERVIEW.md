@@ -14,7 +14,7 @@ Csuporka is a meal planning app for households on Android and iOS. Users plan on
 |---|---|---|---|
 | Backend | Kotlin Spring Boot | Fixed by brief | — |
 | Mobile | Kotlin + Compose Multiplatform, Android + iOS, one shared module | Fixed by brief; one set of feature chunks for both platforms | Android only; + desktop/web |
-| API contract | Shared Kotlin Multiplatform module in a monorepo | All-Kotlin stack, compiler-checked contract, nothing to generate | OpenAPI spec + codegen |
+| API contract | Shared Kotlin Multiplatform build in a monorepo, included by backend and mobile as a Gradle composite build | All-Kotlin stack, compiler-checked contract, nothing to generate | OpenAPI spec + codegen |
 | Database | PostgreSQL on Supabase (DB only) | Fixed by brief | — |
 | Auth | Custom JWT on backend: 15-min access, 30-day refresh; Google + Apple | Fixed by brief | Supabase Auth (excluded) |
 | Push | Server-side reminders via FCM (APNs through FCM) | No offline data on device to check plan completeness | Local notifications |
@@ -23,7 +23,7 @@ Csuporka is a meal planning app for households on Android and iOS. Users plan on
 ## Areas
 | Area | What it covers | Chunks |
 |---|---|---|
-| API Contract | Monorepo root and shared Kotlin contract module | `contract` |
+| API Contract | Repo layout and shared Kotlin contract build | `contract` |
 | Backend | Spring Boot service: auth, recipes, planner, shopping, reminders, households | `be-scaffolding`, `be-auth`, `be-recipes`, `be-planner`, `be-shopping`, `be-notifications`, `be-households` |
 | Mobile app | Compose Multiplatform app for Android + iOS | `app-scaffolding`, `app-design-system`, `app-fake-api`, `app-auth`, `app-recipes`, `app-planner`, `app-shopping`, `app-household`, `app-notifications`, `app-assign`, `app-integration` |
 | Infrastructure | VPS, staging/prod, Supabase DBs, manual deploy | `infra-vps` |
@@ -33,7 +33,7 @@ None — greenfield. An old UI design exists and may be used as loose inspiratio
 
 ## Structural approach
 - Clients develop against a fake API layer built from the contract and connect to the real backend in a final integration chunk (`app-integration`).
-- Monorepo: `contract` creates the Gradle root; `be-scaffolding` and `app-scaffolding` run in parallel and only add their own modules.
+- Monorepo of three separate Gradle builds: `contract/` (shared KMP contract), `backend/` (Spring Boot, opened in IntelliJ IDEA) and `mobile/` (Compose Multiplatform, opened in Android Studio). There is no single root build: `backend/` and `mobile/` each pull in `contract/` from source with `includeBuild("../contract")`, so a contract change is compile-checked on both sides. Library versions live in one shared catalog at `gradle/libs.versions.toml`, which every build imports. Code packages share the base `com.prekogdevs.csuporka` with one sub-package per build: `.contract`, `.backend`, `.mobile`. The Android applicationId and iOS bundle ID are `com.prekogdevs.csuporka` (store identity, fixed after first release). `contract` creates the repo layout and the shared catalog; `be-scaffolding` and `app-scaffolding` run in parallel and each create only their own build.
 - Ownership model: every user always belongs to exactly one household (an implicit personal household when solo). Recipes, the plan and the shopping list are owned by the household. Joining moves the user and merges data into the target household; leaving is not possible.
 - CI (build + test) lives in each scaffolding chunk; deployment is a manual script in `infra-vps`.
 - No offline caching or real-time sync: every screen fetches from the backend and reloads on deliberate refresh.
@@ -54,7 +54,7 @@ None — greenfield. An old UI design exists and may be used as loose inspiratio
 ## Chunk index
 | # | Chunk | Area | Size | Wave | Depends on | Unlocks |
 |---|---|---|---|---|---|---|
-| 01 | [Monorepo root & shared API contract](chunks/01-contract.md) | API Contract | M | 1 | — | `app-fake-api`, `be-auth` |
+| 01 | [Repo layout & shared API contract](chunks/01-contract.md) | API Contract | M | 1 | — | `app-fake-api`, `be-auth` |
 | 02 | [Backend scaffolding & architecture](chunks/02-be-scaffolding.md) | Backend | M | 1 | — | `be-auth`, `infra-vps` |
 | 03 | [App scaffolding & navigation shell](chunks/03-app-scaffolding.md) | Mobile app | M | 1 | — | `app-design-system`, `app-fake-api` |
 | 04 | [Backend authentication & user model](chunks/04-be-auth.md) | Backend | L | 2 | `contract`, `be-scaffolding` | `be-recipes` |
