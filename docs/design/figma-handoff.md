@@ -1,6 +1,42 @@
 # Figma handoff: Csuporka "Mézes füzet" → Figma
 
-Status as of 2026-12-06 (session 8: review fixes, see below). **Done: Foundations, Design System, Step B (all seven feature pages, 39 light + 39 dark screens with captions) and Step C QA.** The build is complete as scoped. What is still open is listed under "Out of scope so far"; intentional deviations from the HTML are in gotcha 9 and the session 7 summary.
+Status as of 2026-12-06 (session 10: foundations documentation, see below). **Done: Foundations, Design System, Step B (all seven feature pages, 39 light + 39 dark screens with captions), Step C QA, and the small-phone (360 × 780) and tablet (820 × 1180) layouts of every screen (light + dark), and the foundations documentation section on the DS page.** The build is complete as scoped. What is still open is listed under "Out of scope so far"; intentional deviations from the HTML are in gotcha 9 and the session 7 summary.
+
+## Session 10: foundations documentation (section `Alapok`)
+
+New Section **`Alapok`** `66:813` at the top of the DS page (x 0, y 0, 1764 × 2660); every other section moved down by 2780 and keeps the 120px gap. It holds one vertical auto layout frame `Alapok · dokumentáció` `66:440` (1636 wide, gap 40) with four rows, built from the HTML `designSystem()` board:
+- **Alapelvek** `66:441`: the five principle cards (Display/Section title, Body/Small muted text).
+- **Színek** `66:457`: 20 swatches each in a light card and a dark card (the dark card has Color mode Dark set explicitly). Every swatch fill is bound to its semantic variable; the label shows the HTML name, the variable name and the hex resolved for that mode. Label color is `color/fixed/ink` or `color/text/on-pot` by luminance.
+- **Betűstílusok** `66:624`: a table of all 27 local text styles (style name, a sample set in that style, font · size/line height · usage). Samples use muted / faint / rust where the HTML does.
+- **Térköz és szabályok** `66:735`: spacing scale (rectangles with width/height bound to `space/*`), layout tokens, radius scale bound to `radius/*`, the four shape samples (hand corner, sticky note with Shadow/Sticky rotated 1.2, button with Shadow/Button, sheet top 28 with Shadow/Sheet) and motion; next to it the Akadálymentesség and Méretek cards (Méretek updated for the Figma sizes: Compact styles, Nav Rail, 820 × 1180).
+
+Cards: `color/bg/surface` fill, 1px `color/border/line` stroke, `radius/xl`, padding `space/22`, headings Label/Default faint. Not built: the HTML "Alapelemek" sample cards (light/dark), because every component they show is already on the DS page in its own section. Script: `docs/design/figma-docs.js` (prepend nothing; it carries its own helpers).
+
+## Session 9: small phone (360 × 780) and tablet (820 × 1180)
+
+Every screen now exists in three sizes on its feature page, each in light and dark. Page layout, top to bottom: label text `Nagy telefon · 393 × 852` (y −90), the existing 393 rows (light y 0, captions 872, dark 1052); label `Kis telefon · 360 × 780` (y 2094), small light y 2184 (x = col × 440), captions 2984, small dark 3164; label `Tablet · 820 × 1180` (y 4134), tablet light y 4224 (x = col × 920), captions 5424, tablet dark 5664. Frame names: `<id> <title> · Kis telefon`, `… · Tablet`, plus ` · Dark`. All ids are in the ledger under `screensSmall` / `screensTablet`.
+
+**DS changes** (all in the ledger under `sizeVariants`):
+- **Status Bar** gained `Size = Large / Small / Tablet` (Small 38 tall, punch-hole dot, 13px time; Tablet 30 tall, no island). **Home Indicator** `Size = Large / Tablet` (200 wide; the small phone has none).
+- **Nav Pot Item** `Size = Large / Small / Rail` (Small: 56 pot raised 30; Rail: inline pot, no ring, gap 5). **Bottom Nav** `Size = Large / Small` (360 × 76, padding-top 10).
+- New **Nav Rail** `54:554` (Active = Tervező / Bevásárlás / Profil): 108 wide, paper fill, 1.5 ink right rule, padding-top 56, gap 26 (no tokens for 56/26: intended, from `.rail`), Nav Item icons 26.
+- **Page Title** `Size = Hero Compact / Title Compact` with new text styles `Display/Hero Compact` 29 and `Display/Title Compact` 25.
+- **Variety Chip** `Size = Default / Compact` (Label/Small 12.5, gap 5). **Variety Block** is now a component set `54:648` (`Size = Default` = the old `8:138`, `Size = Compact`).
+- **Paper Background**: the grid vector is now 828 × 1188 with MIN constraints inside the clipped component, so instances of any size keep 18px cells (it used to scale).
+- **Input Cell** value text: single line with ellipsis (narrow ingredient-name cells on the small phone broke words mid-word).
+
+**How the screens were made** (scripts saved as `figma-small-phone.js` and `figma-tablet.js`):
+- Small phone: clone of the 393 screen, `resize(360,780)`; Status Bar / Bottom Nav to `Size=Small`; Home Indicator removed; Margin Line moved up 12 (status bar is 12 shorter); Page Title to the Compact sizes; Variety Block to Compact; Toast bottom 88; Bottom Sheet padding-bottom 22, full sheet 94% (733); camera text at 64%, viewfinder at 44%. Width fix pass: any FIXED child that filled its vertical parent becomes FILL, and children that were exactly `inner − 16` (Day Rows, ingredient and shopping items: the CSS `margin-right:16px`) are resized to the new `inner − 16`.
+- Tablet: new 820 × 1180 horizontal frame: Paper Background (abs) → **Nav Rail** (when the phone screen has a Bottom Nav) → `Main` → Status Bar Tablet (abs, on top) → Toast → Scrim → Home Indicator Tablet. `Main` holds either a centered **600 Pane** (padding-top 44) or **two columns** (370 + fill, padding-top 34, second column with a dashed 1.5 `color/border/line-2` left rule), each holding a clone of the phone's `Screen` frame and its own Margin Line at x 64.
+  - Two columns, as in the HTML `tab:` functions: 2.1 planner + shopping list (no top bar), 2.7 planner + recipe detail, 4.1 recipe list + 4.3 detail, 6.1 / 6.2 profile + 7.2 notifications, 7.2 6.1 + 7.2, 7.4 6.1 + 7.4.
+  - 5.1 / 5.2: the shopping groups are split into a `Two Columns` frame (gap 24, right padding 16) inside the 600 pane, balanced by height.
+  - No rail: 4.5–4.7 (form), 7.1, login, 6.5, 7.5. Login: `Login` frame 440 wide, centered, padding-bottom 120, Error note re-placed at `Buttons.y − 70`.
+  - Overlays float centered: Bottom Sheet 520 wide, all corners `radius/2xl` (26), padding-bottom 22, hugging its content (3.1 list: 857, max 86% = 1015). Dialogs stay 345. Toast 380 wide, 28 from the right and bottom.
+  - 6.5 / 7.5 are the phone frame resized: close button at top 40, viewfinder at 44%, camera text at 68%, push notification stretched to 12px side margins.
+
+**Known deviations:** the tilted Link Card (4.4) keeps its 299 card width on tablet (the HTML card is block width, 502); its card is rotated, and rotated children cannot FILL. The 4.5–4.7 category grid stays the existing 2-per-row wrap on the small phone (the HTML has 3 columns with 12.5px labels).
+
+**New gotchas (24–26):** see the list below.
 
 ## Session 8: design review fixes (2026-12-06)
 
@@ -82,7 +118,7 @@ Target file: https://www.figma.com/design/ZB9EzZ2wRAPHZXDgsdxIOK/Csuporka-design
 
 1. Load skills `figma:figma-use` and `figma:figma-generate-design` (screens). Pass `skillNames: "figma-use,figma-generate-design"` on every mutating `use_figma` call. Add `figma-generate-library` only if you edit DS components.
 2. Load the Figma tool schemas with ToolSearch: `select:mcp__plugin_figma_figma__create_session,mcp__plugin_figma_figma__use_figma,mcp__plugin_figma_figma__get_screenshot,mcp__plugin_figma_figma__get_metadata`.
-3. Call `create_session` with the fileKey (last session id: `84673c50-e5c8-471f-a0da-f1a5724583d4`; start a new one if it is rejected).
+3. Call `create_session` with the fileKey (last session id: `cfcb4e86-77a7-448a-8eec-b50ca30480d0`; start a new one if it is rejected).
 4. Screenshots: use `await node.screenshot({scale})` inside `use_figma`, or `get_screenshot` with `enableBase64Response: true` for whole pages.
 5. Steps B and C are complete. For new screens or variants, copy the `mk()` guard and screenshot loop from session 6/7 and assemble with `assemble-screen.sh` plus the page helper files.
 
@@ -92,7 +128,7 @@ Target file: https://www.figma.com/design/ZB9EzZ2wRAPHZXDgsdxIOK/Csuporka-design
 
 | Key | Page name | Page id | Content |
 |---|---|---|---|
-| ds | 🍯 Design System | `0:1` | 11 Sections, all filled, stacked vertically at x=0 with 120px gaps, `color/bg/paper` fill |
+| ds | 🍯 Design System | `0:1` | 12 Sections (`Alapok` docs on top, then 11 component sections), all filled, stacked vertically at x=0 with 120px gaps, `color/bg/paper` fill |
 | auth | 1 · Bejelentkezés | `3:2` | ✅ 1.1–1.3 light + dark |
 | plan | 2 · Tervező | `3:3` | ✅ 2.1–2.9 light + dark |
 | assign | 3 · Recept hozzárendelése | `3:4` | ✅ 3.1–3.4 light + dark |
@@ -183,14 +219,16 @@ Phone frame recipe:
 20. `curl` downloads of `get_screenshot` URLs are denied; use `node.screenshot()` inside `use_figma`, or `get_screenshot` with `enableBase64Response: true` (works for whole pages, session 7).
 21. **Swapping a filled (multicolor or brand) icon into a Button keeps the slot's old fill overrides** (session 7). `btn(...,'google')` rendered the G in ink and the Apple logo ink on black. `swapIcon` only re-tints stroke icons. After swapping to a filled icon call `icon.resetOverrides()`, then tint it to the button label's bound color when it should follow the label (Apple).
 22. **An empty auto layout frame does not shrink to its padding** (it stays about 100 tall). Never use an empty frame as a spacer; put the token-bound top padding on the next real container (`listBox(parent,name,top)`, `gap()` around content).
-23. In one `use_figma` call, several `node.screenshot()` calls on small nodes sometimes return only the last image. Screenshot whole frames, or one node per call, when every image matters.
+23. In one `use_figma` call, several `node.screenshot()` calls on small nodes sometimes return only the last image. Screenshot whole frames, or one node per call, when every image matters. (Session 9 pattern that worked: clone the frames into a temporary horizontal auto layout frame `tmp shot`, screenshot it once, remove it.)
+24. **Cloning a variant inside a component set drops `componentPropertyReferences`** on its layers (the Label / Title / Time links). After `variant.clone()`, copy the references from the source variant layer by layer (`node.componentPropertyReferences = {...}`), or instances show the default text.
+25. **Switching a parent instance's variant invalidates nested instance ids** collected earlier with `findAll` (`The node with id "I…;…" does not exist`). Filter the list to the instances you change, check `node.removed`, and wrap `mainComponent` reads in try/catch.
+26. A layer that was cloned out of a horizontal parent keeps `layoutGrow = 1`; in a vertical parent that makes it fill the height (the first Nav Rail draft spread its items over 780px). Reset `layoutGrow = 0` after moving layers between axes.
 
 ## Out of scope so far (mention to the user, don't build unless asked)
 
-- Small phone (360×780) and tablet (820×1180) layouts (tablet: side rail and two-column `tab:` functions).
-- The HTML's DS documentation cards (swatches, type table, principles, accessibility). Variables and styles already cover the foundations.
+- The HTML "Alapelemek" sample cards (they only repeat components that already have their own DS section).
 - Code Connect.
 
 ## Continuation prompt for a new session
 
-> Continue the Csuporka Figma work. Read `docs/design/figma-handoff.md` (start with "Session 7 summary") and `docs/design/figma-build-state.json`. Load the figma-use and figma-generate-design skills. In file `ZB9EzZ2wRAPHZXDgsdxIOK` the Design System and all seven feature pages (light + dark) are built and QA'd. Pick up only what the user asks for next (for example the out-of-scope items: small-phone/tablet layouts, DS documentation cards, Code Connect). Keep `figma-build-state.json` updated after every write.
+> Continue the Csuporka Figma work. Read `docs/design/figma-handoff.md` (start with "Session 10" and "Session 9") and `docs/design/figma-build-state.json`. Load the figma-use and figma-generate-design skills. In file `ZB9EzZ2wRAPHZXDgsdxIOK` the Design System (with a foundations documentation section) and all seven feature pages are built and QA'd in three sizes (393 phone, 360 small phone, 820 tablet), light + dark. Pick up only what the user asks for next (for example Code Connect, once there is app code). Keep `figma-build-state.json` updated after every write.

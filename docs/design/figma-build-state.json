@@ -1,276 +1,502 @@
 {
-  "fileKey": "ZB9EzZ2wRAPHZXDgsdxIOK",
-  "lastSessionId": "1243c828-7e18-4391-a57d-a04364c0f942",
-  "step": "B and C done: all feature pages 1–7 built (light + dark) and QA'd in session 7.",
-  "pages": {
-    "ds": "0:1",
-    "auth": "3:2",
-    "plan": "3:3",
-    "assign": "3:4",
-    "recipes": "3:5",
-    "shop": "3:6",
-    "house": "3:7",
-    "notif": "3:8",
-    "logo": "43:256"
+ "fileKey": "ZB9EzZ2wRAPHZXDgsdxIOK",
+ "lastSessionId": "3745c6ad-7b22-43d9-bfc3-b9f7315a42ce",
+ "step": "Session 10 done: foundations documentation section \"Alapok\" added at the top of the DS page.",
+ "pages": {
+  "ds": "0:1",
+  "auth": "3:2",
+  "plan": "3:3",
+  "assign": "3:4",
+  "recipes": "3:5",
+  "shop": "3:6",
+  "house": "3:7",
+  "notif": "3:8",
+  "logo": "43:256"
+ },
+ "collections": {
+  "Primitives": "VariableCollectionId:3:9",
+  "Color": "VariableCollectionId:3:63",
+  "Layout": "VariableCollectionId:3:109"
+ },
+ "colorModes": {
+  "Light": "3:1",
+  "Dark": "3:2"
+ },
+ "sections": {
+  "Alapok": "66:813",
+  "Icons": "5:2",
+  "Illustrations": "5:3",
+  "Brand": "5:4",
+  "Actions": "5:5",
+  "Inputs": "5:6",
+  "Planner": "5:7",
+  "Lists": "5:8",
+  "Feedback": "5:9",
+  "Navigation": "5:10",
+  "Overlays": "5:11",
+  "Device": "5:12"
+ },
+ "icons": {
+  "cart": "5:17",
+  "user": "5:21",
+  "back": "5:25",
+  "chev": "5:28",
+  "close": "5:31",
+  "pen": "5:35",
+  "trashh": "5:40",
+  "trash": "5:44",
+  "search": "5:48",
+  "plus": "5:51",
+  "link": "5:54",
+  "ext": "5:57",
+  "clip": "5:60",
+  "bell": "5:63",
+  "book": "5:66",
+  "qr": "5:72",
+  "scan": "5:75",
+  "users": "5:80",
+  "out": "5:83",
+  "clock": "5:87",
+  "warn": "5:91",
+  "info": "5:95",
+  "cam": "5:99",
+  "refresh": "5:102",
+  "lock": "5:106",
+  "plusc": "5:110",
+  "spinner": "5:113",
+  "google": "5:119",
+  "apple": "5:122"
+ },
+ "categoryIcons": {
+  "fozelek": "5:127",
+  "hus": "5:133",
+  "hal": "5:138",
+  "rizs": "5:142",
+  "krumpli": "5:146",
+  "teszta": "5:154"
+ },
+ "decor": {
+  "Decor/Squiggle": "5:157",
+  "Decor/Nav Underline": "5:160",
+  "Decor/Avatar Ring": "5:163",
+  "Decor/Sheet Handle": "5:166"
+ },
+ "illustrations": {
+  "Illustration/Pot": "6:6",
+  "Illustration/Basket": "6:11",
+  "Illustration/Bell": "6:17",
+  "Illustration/Pot Fill": "6:23",
+  "Illustration/Offline": "6:28"
+ },
+ "components": {
+  "Box Mark": "5:178",
+  "Logo/Pot": "6:34",
+  "Wordmark": "6:35",
+  "Wordmark Large": "6:42",
+  "Button": "7:84",
+  "Icon Button": "7:85",
+  "Field": "8:62",
+  "Search Field": "8:63",
+  "Input Cell": "8:72",
+  "Ingredient Row": "8:73",
+  "Ingredient Header": "8:83",
+  "Category Option": "8:100",
+  "Toggle": "8:107",
+  "Stepper": "8:122",
+  "Variety Chip": "8:137",
+  "Variety Block": "54:648",
+  "Day Row": "10:140",
+  "Today Row": "10:170",
+  "Week Break": "10:171",
+  "Earlier Hint": "10:176",
+  "End Note": "10:178",
+  "Pull to Refresh": "10:180",
+  "Shopping Item": "12:102",
+  "Group Header": "12:103",
+  "Link Entry": "12:108",
+  "Recipe Row": "12:137",
+  "List Row": "12:162",
+  "Tag": "12:163",
+  "Avatar": "12:185",
+  "Member": "12:186",
+  "Section Header": "12:192",
+  "Profile Card": "12:195",
+  "Dashed Box": "12:210",
+  "Note": "15:140",
+  "Toast": "15:141",
+  "Empty State": "15:144",
+  "Loading": "15:158",
+  "Page Title": "15:185",
+  "Nav Item": "18:157",
+  "Nav Pot Item": "18:180",
+  "Bottom Nav": "18:279",
+  "Top Bar": "18:313",
+  "Sheet Header": "19:231",
+  "Dialog": "19:237",
+  "Time Wheel": "19:253",
+  "QR Note": "19:268",
+  "Link Card": "19:469",
+  "Push Notification": "19:481",
+  "Status Bar": "20:270",
+  "Home Indicator": "20:273",
+  "Paper Background": "20:274",
+  "Margin Line": "20:276",
+  "Nav Rail": "54:554"
+ },
+ "sectionLayout": "Stacked vertically, x=0, 120px gaps, paper fill. Session 10: Alapok (docs) on top at y=0 (1764 x 2660); all other sections shifted down by 2780.",
+ "variables": {
+  "color/text/toast-action": "VariableID:15:124",
+  "color/text/on-pot": "VariableID:50:3243"
+ },
+ "textStyles": {
+  "Label/Chip Link": "S:71e19699233fcc5e1fee89d1e50b2d0bf19868f6,",
+  "Display/Hero Compact": "S:1a87fcdc6f8047f55130f670aec88dd67aa31c9d,",
+  "Display/Title Compact": "S:1e2b9f30313ed56239275cf2eed0ed0523a4704a,"
+ },
+ "notes": [
+  "Session 4: Text/Text Danger Button underline is now a variable-bound absolute rectangle named Underline (STRETCH). Range text decoration syncs across all nodes linked to the same TEXT property, so never use it on Button labels.",
+  "Session 4: bound paints with a black base color could keep rendering black in main components; prelude paint() now uses the resolved Light value as base. After swapping a nested instance its layer name may change; find it by type, not name.",
+  "Session 7: swapping a filled icon (google/apple) into a Button keeps the slot's fill overrides; call resetOverrides() on the swapped icon, then tint Apple to the label color. Empty auto layout frames do not collapse to their padding; never use them as spacers."
+ ],
+ "effectStyles": {
+  "Blur/Push": "S:fdb73ee12dd338f62e0bd9886927f373883761a0,"
+ },
+ "screens": {
+  "2.1 Ez a hét": "23:248",
+  "2.2 Visszagörgetve a korábbi napokhoz": "25:402",
+  "2.3 Üres hét (új háztartás)": "25:648",
+  "2.4 Frissítés lehúzással": "25:845",
+  "2.5 Betöltés": "25:1053",
+  "2.6 Nem sikerült betölteni": "25:1125",
+  "2.8 Recept törlése egy napról": "25:1211",
+  "2.9 Törölve, visszavonható": "25:1421",
+  "2.1 Ez a hét · Dark": "25:1626",
+  "2.2 Visszagörgetve a korábbi napokhoz · Dark": "25:1649",
+  "2.3 Üres hét (új háztartás) · Dark": "25:1674",
+  "2.4 Frissítés lehúzással · Dark": "25:1697",
+  "2.5 Betöltés · Dark": "25:1721",
+  "2.6 Nem sikerült betölteni · Dark": "25:1732",
+  "2.8 Recept törlése egy napról · Dark": "25:1743",
+  "2.9 Törölve, visszavonható · Dark": "25:1766",
+  "3.1 Üres napra koppintás: recept választása": "26:248",
+  "3.2 Hány napra?": "26:663",
+  "3.3 Hány napra? (több nap)": "26:910",
+  "3.4 Hozzáadva": "26:1145",
+  "3.1 Üres napra koppintás: recept választása · Dark": "26:1355",
+  "3.2 Hány napra? · Dark": "26:1401",
+  "3.3 Hány napra? (több nap) · Dark": "26:1440",
+  "3.4 Hozzáadva · Dark": "26:1479",
+  "5.1 Bevásárlólista": "27:248",
+  "5.2 Minden kipipálva": "27:444",
+  "5.3 Nincs mit venni": "27:659",
+  "5.1 Bevásárlólista · Dark": "27:744",
+  "5.2 Minden kipipálva · Dark": "27:776",
+  "5.3 Nincs mit venni · Dark": "27:808",
+  "2.7 Kitöltött napra koppintás": "29:4103",
+  "2.7 Kitöltött napra koppintás · Dark": "29:4250",
+  "4.1 Receptgyűjtemény": "28:248",
+  "4.2 Üres gyűjtemény": "28:514",
+  "4.3 Recept részletei": "28:593",
+  "4.4 Linkes recept részletei": "28:741",
+  "4.5 Új recept": "28:852",
+  "4.6 Új recept linkkel": "28:1008",
+  "4.7 Hiányzó név": "28:1146",
+  "4.8 Recept törlése": "28:1290",
+  "4.1 Receptgyűjtemény · Dark": "29:1027",
+  "4.2 Üres gyűjtemény · Dark": "29:1054",
+  "4.3 Recept részletei · Dark": "29:1065",
+  "4.4 Linkes recept részletei · Dark": "29:1090",
+  "4.5 Új recept · Dark": "29:1111",
+  "4.6 Új recept linkkel · Dark": "29:1141",
+  "4.7 Hiányzó név · Dark": "29:1169",
+  "4.8 Recept törlése · Dark": "29:1197",
+  "6.1 Profil (egyedül)": "31:248",
+  "6.2 Profil (közös háztartás)": "31:394",
+  "6.3 Háztartás létrehozása": "31:571",
+  "6.4 Meghívó QR-kód": "31:646",
+  "6.5 QR-kód beolvasása": "31:910",
+  "6.6 Csatlakozás megerősítése": "31:938",
+  "6.7 Fiók törlése": "31:1130",
+  "6.1 Profil (egyedül) · Dark": "32:1075",
+  "6.2 Profil (közös háztartás) · Dark": "32:1094",
+  "6.3 Háztartás létrehozása · Dark": "32:1120",
+  "6.4 Meghívó QR-kód · Dark": "32:1134",
+  "6.5 QR-kód beolvasása · Dark": "32:1146",
+  "6.6 Csatlakozás megerősítése · Dark": "32:1157",
+  "6.7 Fiók törlése · Dark": "32:1192",
+  "7.1 Engedélykérés": "33:248",
+  "7.2 Értesítési beállítások": "33:298",
+  "7.3 Időpont választása": "33:392",
+  "7.4 Értesítések letiltva a telefonon": "33:515",
+  "7.5 Az értesítés": "33:614",
+  "7.1 Engedélykérés · Dark": "33:647",
+  "7.2 Értesítési beállítások · Dark": "33:659",
+  "7.3 Időpont választása · Dark": "33:673",
+  "7.4 Értesítések letiltva a telefonon · Dark": "33:694",
+  "7.5 Az értesítés · Dark": "33:710",
+  "1.1 Bejelentkezés": "34:248",
+  "1.1 Bejelentkezés · Dark": "34:294",
+  "1.2 Bejelentkezés folyamatban": "34:309",
+  "1.2 Bejelentkezés folyamatban · Dark": "34:351",
+  "1.3 Sikertelen bejelentkezés": "34:366",
+  "1.3 Sikertelen bejelentkezés · Dark": "34:416"
+ },
+ "logoExploration": {
+  "board": "44:296",
+  "marksSection": "43:291",
+  "A mark": "43:264",
+  "B pot-o": "43:268",
+  "C mark": "43:278",
+  "B wordmark XL": "43:279",
+  "B wordmark": "43:285",
+  "A lockup": "44:276",
+  "C lockup": "44:285",
+  "rows": {
+   "current": "44:299",
+   "A": "44:343",
+   "B": "44:395",
+   "C": "44:437"
   },
-  "collections": {
-    "Primitives": "VariableCollectionId:3:9",
-    "Color": "VariableCollectionId:3:63",
-    "Layout": "VariableCollectionId:3:109"
+  "csipetke": {
+   "board": "48:502",
+   "marksSection": "47:600",
+   "D dough pieces": "47:521",
+   "E dough i-dot": "47:526",
+   "F bogrács": "47:539",
+   "wordmark XL": "47:540",
+   "wordmark": "47:542",
+   "E wordmark XL": "47:544",
+   "E wordmark": "47:555",
+   "D lockup": "47:566",
+   "F lockup": "47:585",
+   "rows": {
+    "D": "48:505",
+    "E": "48:585",
+    "F": "48:627"
+   }
   },
-  "colorModes": {
-    "Light": "3:1",
-    "Dark": "3:2"
-  },
-  "sections": {
-    "Icons": "5:2",
-    "Illustrations": "5:3",
-    "Brand": "5:4",
-    "Actions": "5:5",
-    "Inputs": "5:6",
-    "Planner": "5:7",
-    "Lists": "5:8",
-    "Feedback": "5:9",
-    "Navigation": "5:10",
-    "Overlays": "5:11",
-    "Device": "5:12"
-  },
-  "icons": {
-    "cart": "5:17",
-    "user": "5:21",
-    "back": "5:25",
-    "chev": "5:28",
-    "close": "5:31",
-    "pen": "5:35",
-    "trashh": "5:40",
-    "trash": "5:44",
-    "search": "5:48",
-    "plus": "5:51",
-    "link": "5:54",
-    "ext": "5:57",
-    "clip": "5:60",
-    "bell": "5:63",
-    "book": "5:66",
-    "qr": "5:72",
-    "scan": "5:75",
-    "users": "5:80",
-    "out": "5:83",
-    "clock": "5:87",
-    "warn": "5:91",
-    "info": "5:95",
-    "cam": "5:99",
-    "refresh": "5:102",
-    "lock": "5:106",
-    "plusc": "5:110",
-    "spinner": "5:113",
-    "google": "5:119",
-    "apple": "5:122"
-  },
-  "categoryIcons": {
-    "fozelek": "5:127",
-    "hus": "5:133",
-    "hal": "5:138",
-    "rizs": "5:142",
-    "krumpli": "5:146",
-    "teszta": "5:154"
-  },
-  "decor": {
-    "Decor/Squiggle": "5:157",
-    "Decor/Nav Underline": "5:160",
-    "Decor/Avatar Ring": "5:163",
-    "Decor/Sheet Handle": "5:166"
-  },
-  "illustrations": {
-    "Illustration/Pot": "6:6",
-    "Illustration/Basket": "6:11",
-    "Illustration/Bell": "6:17",
-    "Illustration/Pot Fill": "6:23",
-    "Illustration/Offline": "6:28"
-  },
-  "components": {
-    "Box Mark": "5:178",
-    "Logo/Pot": "6:34",
-    "Wordmark": "6:35",
-    "Wordmark Large": "6:42",
-    "Button": "7:84",
-    "Icon Button": "7:85",
-    "Field": "8:62",
-    "Search Field": "8:63",
-    "Input Cell": "8:72",
-    "Ingredient Row": "8:73",
-    "Ingredient Header": "8:83",
-    "Category Option": "8:100",
-    "Toggle": "8:107",
-    "Stepper": "8:122",
-    "Variety Chip": "8:137",
-    "Variety Block": "8:138",
-    "Day Row": "10:140",
-    "Today Row": "10:170",
-    "Week Break": "10:171",
-    "Earlier Hint": "10:176",
-    "End Note": "10:178",
-    "Pull to Refresh": "10:180",
-    "Shopping Item": "12:102",
-    "Group Header": "12:103",
-    "Link Entry": "12:108",
-    "Recipe Row": "12:137",
-    "List Row": "12:162",
-    "Tag": "12:163",
-    "Avatar": "12:185",
-    "Member": "12:186",
-    "Section Header": "12:192",
-    "Profile Card": "12:195",
-    "Dashed Box": "12:210",
-    "Note": "15:140",
-    "Toast": "15:141",
-    "Empty State": "15:144",
-    "Loading": "15:158",
-    "Page Title": "15:185",
-    "Nav Item": "18:157",
-    "Nav Pot Item": "18:180",
-    "Bottom Nav": "18:279",
-    "Top Bar": "18:313",
-    "Sheet Header": "19:231",
-    "Dialog": "19:237",
-    "Time Wheel": "19:253",
-    "QR Note": "19:268",
-    "Link Card": "19:469",
-    "Push Notification": "19:481",
-    "Status Bar": "20:270",
-    "Home Indicator": "20:273",
-    "Paper Background": "20:274",
-    "Margin Line": "20:276"
-  },
-  "sectionLayout": "Stacked vertically, x=0, 120px gaps, paper fill. Restack re-run after Device (session 4).",
-  "variables": {
-    "color/text/toast-action": "VariableID:15:124",
-    "color/text/on-pot": "VariableID:50:3243"
-  },
-  "textStyles": {
-    "Label/Chip Link": "S:71e19699233fcc5e1fee89d1e50b2d0bf19868f6,"
-  },
-  "notes": [
-    "Session 4: Text/Text Danger Button underline is now a variable-bound absolute rectangle named Underline (STRETCH). Range text decoration syncs across all nodes linked to the same TEXT property, so never use it on Button labels.",
-    "Session 4: bound paints with a black base color could keep rendering black in main components; prelude paint() now uses the resolved Light value as base. After swapping a nested instance its layer name may change; find it by type, not name.",
-    "Session 7: swapping a filled icon (google/apple) into a Button keeps the slot's fill overrides; call resetOverrides() on the swapped icon, then tint Apple to the label color. Empty auto layout frames do not collapse to their padding; never use them as spacers."
+  "decision": "2026-12-06: name stays Csuporka, variant A applied to Logo/Pot 6:34"
+ },
+ "sizeVariants": {
+  "Status Bar": "Type x Size (Large/Small/Tablet); new 54:257 54:268 54:279 54:290",
+  "Home Indicator": "Type x Size (Large/Tablet); new 54:301 54:302",
+  "Nav Pot Item": "State x Size (Large/Small/Rail); new 54:303 54:309 54:315 54:321",
+  "Bottom Nav": "Active x Size (Large/Small); new 54:327 54:365 54:403",
+  "Page Title": "Size + Hero Compact 54:557, Title Compact 54:566",
+  "Variety Chip": "State x Size (Default/Compact); new 54:575 54:580 54:585",
+  "Variety Block": "now a set 54:648: Size=Default 8:138, Size=Compact 54:589",
+  "Nav Rail": "54:554 Active=Tervező 54:433 / Bevásárlás 54:476 / Profil 54:518",
+  "Paper Background": "grid vector now 828x1188, MIN constraints, clipped: 18px cells at any frame size"
+ },
+ "screensSmall": {
+  "note": "Frames named \"<id> <title> · Kis telefon\" (y=2184) and \"… · Kis telefon · Dark\" (y=3164); captions \"<id> caption · Kis telefon\" (y=2984); x = col*440",
+  "2.1": "55:2769",
+  "2.2": "55:3053",
+  "2.3": "55:3355",
+  "2.4": "55:3613",
+  "2.5": "55:3895",
+  "2.6": "55:4013",
+  "2.7": "55:4699",
+  "2.8": "55:4137",
+  "2.9": "55:4420",
+  "3.1": "57:2049",
+  "3.2": "57:2525",
+  "3.3": "57:2857",
+  "3.4": "57:3168",
+  "4.1": "57:6764",
+  "4.2": "57:7055",
+  "4.3": "57:7175",
+  "4.4": "57:7364",
+  "4.5": "57:7521",
+  "4.6": "57:7693",
+  "4.7": "57:7844",
+  "4.8": "57:8000",
+  "5.1": "57:10966",
+  "5.2": "57:11232",
+  "5.3": "57:11514",
+  "6.1": "57:14156",
+  "6.2": "57:14343",
+  "6.3": "57:14551",
+  "6.4": "57:14674",
+  "6.5": "57:14987",
+  "6.6": "57:15033",
+  "6.7": "57:15281",
+  "7.1": "57:17867",
+  "7.2": "57:17928",
+  "7.3": "57:18066",
+  "7.4": "57:18240",
+  "7.5": "57:18386",
+  "1.1": "57:19220",
+  "1.2": "57:19288",
+  "1.3": "57:19353"
+ },
+ "screensTablet": {
+  "note": "Frames \"<id> <title> · Tablet\" (y=4224) and \"… · Tablet · Dark\" (y=5664); captions y=5424; x = col*920. Light id / dark id.",
+  "2.1": [
+   "60:5094",
+   "60:5462"
   ],
-  "effectStyles": {
-    "Blur/Push": "S:fdb73ee12dd338f62e0bd9886927f373883761a0,"
-  },
-  "screens": {
-    "2.1 Ez a hét": "23:248",
-    "2.2 Visszagörgetve a korábbi napokhoz": "25:402",
-    "2.3 Üres hét (új háztartás)": "25:648",
-    "2.4 Frissítés lehúzással": "25:845",
-    "2.5 Betöltés": "25:1053",
-    "2.6 Nem sikerült betölteni": "25:1125",
-    "2.8 Recept törlése egy napról": "25:1211",
-    "2.9 Törölve, visszavonható": "25:1421",
-    "2.1 Ez a hét · Dark": "25:1626",
-    "2.2 Visszagörgetve a korábbi napokhoz · Dark": "25:1649",
-    "2.3 Üres hét (új háztartás) · Dark": "25:1674",
-    "2.4 Frissítés lehúzással · Dark": "25:1697",
-    "2.5 Betöltés · Dark": "25:1721",
-    "2.6 Nem sikerült betölteni · Dark": "25:1732",
-    "2.8 Recept törlése egy napról · Dark": "25:1743",
-    "2.9 Törölve, visszavonható · Dark": "25:1766",
-    "3.1 Üres napra koppintás: recept választása": "26:248",
-    "3.2 Hány napra?": "26:663",
-    "3.3 Hány napra? (több nap)": "26:910",
-    "3.4 Hozzáadva": "26:1145",
-    "3.1 Üres napra koppintás: recept választása · Dark": "26:1355",
-    "3.2 Hány napra? · Dark": "26:1401",
-    "3.3 Hány napra? (több nap) · Dark": "26:1440",
-    "3.4 Hozzáadva · Dark": "26:1479",
-    "5.1 Bevásárlólista": "27:248",
-    "5.2 Minden kipipálva": "27:444",
-    "5.3 Nincs mit venni": "27:659",
-    "5.1 Bevásárlólista · Dark": "27:744",
-    "5.2 Minden kipipálva · Dark": "27:776",
-    "5.3 Nincs mit venni · Dark": "27:808",
-    "2.7 Kitöltött napra koppintás": "29:4103",
-    "2.7 Kitöltött napra koppintás · Dark": "29:4250",
-    "4.1 Receptgyűjtemény": "28:248",
-    "4.2 Üres gyűjtemény": "28:514",
-    "4.3 Recept részletei": "28:593",
-    "4.4 Linkes recept részletei": "28:741",
-    "4.5 Új recept": "28:852",
-    "4.6 Új recept linkkel": "28:1008",
-    "4.7 Hiányzó név": "28:1146",
-    "4.8 Recept törlése": "28:1290",
-    "4.1 Receptgyűjtemény · Dark": "29:1027",
-    "4.2 Üres gyűjtemény · Dark": "29:1054",
-    "4.3 Recept részletei · Dark": "29:1065",
-    "4.4 Linkes recept részletei · Dark": "29:1090",
-    "4.5 Új recept · Dark": "29:1111",
-    "4.6 Új recept linkkel · Dark": "29:1141",
-    "4.7 Hiányzó név · Dark": "29:1169",
-    "4.8 Recept törlése · Dark": "29:1197",
-    "6.1 Profil (egyedül)": "31:248",
-    "6.2 Profil (közös háztartás)": "31:394",
-    "6.3 Háztartás létrehozása": "31:571",
-    "6.4 Meghívó QR-kód": "31:646",
-    "6.5 QR-kód beolvasása": "31:910",
-    "6.6 Csatlakozás megerősítése": "31:938",
-    "6.7 Fiók törlése": "31:1130",
-    "6.1 Profil (egyedül) · Dark": "32:1075",
-    "6.2 Profil (közös háztartás) · Dark": "32:1094",
-    "6.3 Háztartás létrehozása · Dark": "32:1120",
-    "6.4 Meghívó QR-kód · Dark": "32:1134",
-    "6.5 QR-kód beolvasása · Dark": "32:1146",
-    "6.6 Csatlakozás megerősítése · Dark": "32:1157",
-    "6.7 Fiók törlése · Dark": "32:1192",
-    "7.1 Engedélykérés": "33:248",
-    "7.2 Értesítési beállítások": "33:298",
-    "7.3 Időpont választása": "33:392",
-    "7.4 Értesítések letiltva a telefonon": "33:515",
-    "7.5 Az értesítés": "33:614",
-    "7.1 Engedélykérés · Dark": "33:647",
-    "7.2 Értesítési beállítások · Dark": "33:659",
-    "7.3 Időpont választása · Dark": "33:673",
-    "7.4 Értesítések letiltva a telefonon · Dark": "33:694",
-    "7.5 Az értesítés · Dark": "33:710",
-    "1.1 Bejelentkezés": "34:248",
-    "1.1 Bejelentkezés · Dark": "34:294",
-    "1.2 Bejelentkezés folyamatban": "34:309",
-    "1.2 Bejelentkezés folyamatban · Dark": "34:351",
-    "1.3 Sikertelen bejelentkezés": "34:366",
-    "1.3 Sikertelen bejelentkezés · Dark": "34:416"
-  },
-  "logoExploration": {
-    "board": "44:296",
-    "marksSection": "43:291",
-    "A mark": "43:264",
-    "B pot-o": "43:268",
-    "C mark": "43:278",
-    "B wordmark XL": "43:279",
-    "B wordmark": "43:285",
-    "A lockup": "44:276",
-    "C lockup": "44:285",
-    "rows": {
-      "current": "44:299",
-      "A": "44:343",
-      "B": "44:395",
-      "C": "44:437"
-    },
-    "csipetke": {
-      "board": "48:502",
-      "marksSection": "47:600",
-      "D dough pieces": "47:521",
-      "E dough i-dot": "47:526",
-      "F bogrács": "47:539",
-      "wordmark XL": "47:540",
-      "wordmark": "47:542",
-      "E wordmark XL": "47:544",
-      "E wordmark": "47:555",
-      "D lockup": "47:566",
-      "F lockup": "47:585",
-      "rows": {
-        "D": "48:505",
-        "E": "48:585",
-        "F": "48:627"
-      }
-    },
-    "decision": "2026-12-06: name stays Csuporka, variant A applied to Logo/Pot 6:34"
+  "2.2": [
+   "60:5514",
+   "60:5718"
+  ],
+  "2.3": [
+   "60:5745",
+   "60:5915"
+  ],
+  "2.4": [
+   "60:5940",
+   "60:6127"
+  ],
+  "2.5": [
+   "60:6153",
+   "60:6223"
+  ],
+  "2.6": [
+   "60:6236",
+   "60:6312"
+  ],
+  "2.7": [
+   "60:6325",
+   "60:6589"
+  ],
+  "2.8": [
+   "60:6635",
+   "60:6824"
+  ],
+  "2.9": [
+   "60:6849",
+   "60:7033"
+  ],
+  "3.1": [
+   "61:3654",
+   "61:4006"
+  ],
+  "3.2": [
+   "61:4054",
+   "61:4276"
+  ],
+  "3.3": [
+   "61:4317",
+   "61:4524"
+  ],
+  "3.4": [
+   "61:4565",
+   "61:4750"
+  ],
+  "4.1": [
+   "62:3571",
+   "62:3872"
+  ],
+  "4.2": [
+   "62:3922",
+   "62:3994"
+  ],
+  "4.3": [
+   "62:4007",
+   "62:4132"
+  ],
+  "4.4": [
+   "62:4159",
+   "62:4258"
+  ],
+  "4.5": [
+   "62:4281",
+   "62:4411"
+  ],
+  "4.6": [
+   "62:4443",
+   "62:4554"
+  ],
+  "4.7": [
+   "62:4584",
+   "62:4700"
+  ],
+  "4.8": [
+   "62:4730",
+   "62:4868"
+  ],
+  "5.1": [
+   "59:2017",
+   "59:2213"
+  ],
+  "5.2": [
+   "59:2250",
+   "59:2466"
+  ],
+  "5.3": [
+   "59:2503",
+   "59:2578"
+  ],
+  "6.1": [
+   "63:3753",
+   "63:3967"
+  ],
+  "6.2": [
+   "63:3998",
+   "63:4190"
+  ],
+  "6.3": [
+   "63:4227",
+   "63:4298"
+  ],
+  "6.4": [
+   "63:4314",
+   "63:4577"
+  ],
+  "6.5": [
+   "63:4591",
+   "63:4626"
+  ],
+  "6.6": [
+   "63:4637",
+   "63:4817"
+  ],
+  "6.7": [
+   "63:4854",
+   "63:5028"
+  ],
+  "7.1": [
+   "64:1550",
+   "64:1591"
+  ],
+  "7.2": [
+   "64:1605",
+   "64:1818"
+  ],
+  "7.3": [
+   "64:1849",
+   "64:1964"
+  ],
+  "7.4": [
+   "64:1987",
+   "64:2170"
+  ],
+  "7.5": [
+   "64:2203",
+   "64:2246"
+  ],
+  "1.1": [
+   "64:3531",
+   "64:3569"
+  ],
+  "1.2": [
+   "64:3584",
+   "64:3622"
+  ],
+  "1.3": [
+   "64:3637",
+   "64:3677"
+  ]
+ },
+ "docs": {
+  "section": "66:813",
+  "content": "66:440",
+  "rows": {
+   "Alapelvek": "66:441",
+   "Színek": "66:457",
+   "Betűstílusok": "66:624",
+   "Térköz és szabályok": "66:735"
   }
+ }
 }
