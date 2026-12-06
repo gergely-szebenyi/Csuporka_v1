@@ -57,7 +57,7 @@ The per-screen specs that were here are now implemented; see the session 7 summa
 
 ## Goal (from the user)
 
-Push the HTML design `docs/design/Csuporka mezes fuzet - design rendszer es kepernyok.html` into Figma:
+Push the HTML design `docs/design/design.html` into Figma:
 
 - **One Design System page** with **only reusable components**, so changes happen in one place.
 - **One page per feature section** of the HTML, with every screen built from instances of those components.
@@ -74,7 +74,7 @@ Target file: https://www.figma.com/design/ZB9EzZ2wRAPHZXDgsdxIOK/Csuporka-design
 | `docs/design/figma-prelude.js` | **Helper prelude.** Paste it at the top of every `use_figma` script (each script runs in isolation). Variable, style and component lookups plus helpers: `paint` (bound paint; since session 4 its base color is the resolved Light value, see gotcha 15), `bind`, `pad`, `rad` ('hand' / 'field' corner sets), `strk`, `AL` (auto layout frame), `comp`, `T` (styled text), `sec`, `flow`, `grid`, `tint`, `icon`, `fillW`, `wrapText`, `vinst` (variant instance by "Prop=Val, …" name), `setP` (set component props by name), `fixedW`, `bot`, `marg`, `linkP`, `prefs`, `CATS`. **On a feature page, replace the first line** (see Step B). |
 | `docs/design/figma-screen-prelude.js` + `assemble-screen.sh` | Feature-page prelude and assembler (session 5). Use these on feature pages, not `figma-prelude.js`. |
 | `docs/design/figma-screens-plan.js`, `figma-overlays.js`, `figma-recipes.js`, `figma-profile.js` | Page helpers: planner (session 5), overlays/sheets/recipe list and recipe detail/form (session 6), profile/notification bodies (session 7). |
-| HTML source | CSS tokens on lines 76–84, component CSS on lines 89–390, icon SVGs on lines 417–493, data constants on lines 496–524, screen helpers and bodies on lines 528–600, screens (`add(...)`) on lines 600–760, DS board on lines 780–847 |
+| HTML source (`design.html`; line numbers approximate, session 8 shifted them by a few lines) | CSS tokens on lines 76–84, component CSS on lines 89–390, icon SVGs on lines 417–493, data constants on lines 496–524, screen helpers and bodies on lines 528–600, screens (`add(...)`) on lines 600–760, DS board on lines 780–847 |
 
 **Workflow that worked:** write the script body to a scratch file, run `cat figma-prelude.js body.js | grep -v '^//' > run.js`, syntax-check it with `{ echo "(async()=>{"; cat run.js; echo "})"; } > chk.js && node --check chk.js`, then paste run.js into `use_figma`. Scripts of 9–16k characters worked fine (the limit is 50k).
 
