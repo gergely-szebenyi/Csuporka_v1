@@ -12,7 +12,7 @@
   "chunks": [
     { "id": "contract", "title": "Repo layout & shared API contract", "area": "contract", "size": "M",
       "summary": "Sets up the monorepo layout (separate contract/, backend/ and mobile/ Gradle builds joined as a composite build) and creates the shared Kotlin Multiplatform contract: DTOs, endpoint definitions, error model and auth payloads for every domain (auth, recipes, planner, shopping, households, notifications, account).",
-      "doneWhen": "Contract module compiles for JVM, Android and iOS and covers every in-scope feature; reviewed against the brief.",
+      "doneWhen": "Contract module compiles for JVM and iOS (Android consumes the JVM variant) and covers every in-scope feature; reviewed against the brief.",
       "dependsOn": [] },
     { "id": "be-scaffolding", "title": "Backend scaffolding & architecture", "area": "backend", "size": "M",
       "summary": "Spring Boot app as its own Gradle build in backend/ (IntelliJ IDEA): layering, config profiles (local/staging/prod), PostgreSQL connection (local Docker Postgres, Supabase for envs), Flyway migrations, error handling, logging, health endpoint, CI build + test.",
