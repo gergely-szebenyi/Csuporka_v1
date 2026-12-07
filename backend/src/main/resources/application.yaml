@@ -1,3 +1,5 @@
 spring:
   application:
     name: Csuporka
+  config:
+    import: optional:file:.env[.properties]
