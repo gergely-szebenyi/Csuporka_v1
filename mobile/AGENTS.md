@@ -1,0 +1,158 @@
+# Csuporka mobile – agent instructions
+
+Compose Multiplatform app for Csuporka, a household meal-planning app, on Android and iOS.
+Project context: `../docs/breakdown/OVERVIEW.md` and the chunk files in `../docs/breakdown/chunks/`
+(the mobile chunks are the `app-*` ones). UI: the Figma file (see §4).
+
+## 1. Decisions: never assume, always ask
+
+These rules come before everything else in this file and in every skill.
+
+- **Never make an assumption about a decision.** If a requirement, a name, a value or a behavior
+  is not specified by me, by this file, by the chunk docs or by Figma, stop and ask. Don't fill the
+  gap with a "sensible default".
+- **Never make a product decision I have not clarified.** This includes anything a user can see or
+  feel: screens and their content, copy and wording, colors, sizes and spacing that aren't in Figma,
+  icons, animations and transitions, navigation and back behavior, loading / empty / error states,
+  validation rules and messages, default values, sorting, what happens on edge cases, permissions
+  prompts, and anything in scope or out of scope.
+- **Never make a technical decision I have not clarified** either: libraries, module layout,
+  architecture patterns, public API shapes, configuration names and values, minimum OS versions.
+- **Propose, don't override.** If an alternative to something I've decided makes more sense,
+  say so with a short reason and the trade-off, then let me decide. Until I do, follow my decision.
+- **Skills are guidance, not decisions.** The skills come from another project. Their example names,
+  module layouts and libraries are illustrations. Never copy them as project decisions. Where a skill
+  and this file disagree, this file wins. Where a skill offers several options, ask which one.
+- Batch open questions, so I can answer them in one go instead of one by one.
+
+## 2. Tech stack
+
+- **Kotlin Multiplatform**, targets **Android** and **iOS**
+- **Compose Multiplatform**: the UI is shared and written in Kotlin in `commonMain`. Platform code
+  (`androidMain`, `iosMain`, the `androidApp` shell, the `iosApp` Xcode project) is only for what
+  can't be shared, e.g. native SDKs. No SwiftUI or Android-only UI unless I decide otherwise.
+- **Koin** for dependency injection
+- **Ktor** client for networking
+- Request and response types come from the shared KMP **`contract/`** build (see §5)
+- Gradle Kotlin DSL with a version catalog
+
+Any library beyond these (navigation, serialization, image loading, settings storage, logging,
+crash reporting, testing libraries, …) is a decision. Propose it and ask before adding it.
+
+## 3. Project structure
+
+- **Decided in the breakdown:**
+  - One shared Compose Multiplatform module for UI and logic, plus thin Android and iOS shells.
+  - No offline caching and no local database: every screen fetches from the backend.
+  - Code package `com.prekogdevs.csuporka.mobile`; Android applicationId and iOS bundle ID
+    `com.prekogdevs.csuporka` (store identity, can't change after the first release).
+  - `mobile/` is one of three sibling builds (`contract/`, `backend/`, `mobile/`). It includes
+    `../contract` as a composite build, and library versions belong in the shared catalog
+    `../gradle/libs.versions.toml`.
+- **Current state:** the build is still the unmodified template (`:shared`, `:androidApp`,
+  `iosApp/`, package `com.prekogdevs.csuporka`, its own `gradle/libs.versions.toml`, no Koin or
+  Ktor yet). The `app-scaffolding` chunk aligns it with the breakdown. Don't rename packages,
+  modules or the project, or move the catalog, outside that chunk.
+- **Known conflicts with the skills:** `kmp-module-structure` prescribes `:composeApp`, `core:*`
+  and `feature:*` modules; `kmp-data-layer` and `kmp-integration-testing` use Room and
+  offline-first. The breakdown says one shared module and no local database. Don't follow the skill
+  here; if you think the skill's approach is better, propose it.
+- **Still open (ask, don't pick):** navigation library, state-management / presentation pattern,
+  minimum Android and iOS versions, localization (Hungarian, English or both), crash reporting.
+
+## 4. UI: Figma is the single source of truth
+
+Figma file: https://www.figma.com/design/ZB9EzZ2wRAPHZXDgsdxIOK/Csuporka-designs?node-id=3-3
+(file key `ZB9EzZ2wRAPHZXDgsdxIOK`, entry node `3:3`).
+
+- Every screen and component is built from Figma. Read it with the Figma MCP; invoke the
+  **figma:figma-design-to-code** skill before calling `get_design_context`.
+- **Figma is read-only for you.** Never create, edit or delete anything in the Figma file.
+- Use the Figma variables (`color/*`, `space/*`, `radius/*`) and text styles as the source of the
+  theme tokens. Don't hardcode values that have a token, and don't invent colors, sizes, spacing,
+  fonts, radii, shadows or icons.
+- Screens exist for a large phone (393 × 852), a small phone (360 × 780) and a tablet
+  (820 × 1180), each in light and dark. Match the size and mode you're working on.
+- Use the copy from Figma exactly. How strings are localized is still open (§3).
+- **If Figma doesn't cover something** (a state, a size, an interaction, an animation, a message),
+  ask. Don't design it yourself.
+- **If Figma disagrees with anything else** (chunk docs, `../docs/design/`, existing code, a skill),
+  Figma wins, but tell me about the mismatch. `../docs/design/` is background material, not a spec.
+- If something in Figma looks wrong, impossible in Compose, or inconsistent, say so and propose a
+  fix. Don't silently "correct" it.
+
+## 5. API and networking
+
+- Networking uses **Ktor**. Request and response types come from `contract/`; don't redefine them
+  in the app. App-only types (UI models, domain models) stay in the app.
+- Until the `app-integration` chunk, the app runs against the **in-memory fake API** from the
+  `app-fake-api` chunk. A config switch selects fake or real.
+- Base URLs, environments, timeouts, retries, token storage and refresh behavior, error mapping and
+  user-facing error messages are decisions. Ask.
+- A change to the contract is cross-build (backend and mobile). A breaking change (removing or
+  renaming a field, making it required) is a decision: propose it and ask first.
+
+## 6. Testing
+
+Every kind of test is expected:
+
+- **Unit tests:** pure logic in memory (ViewModels, mappers, validators), following **kmp-unit-testing**.
+- **Integration tests:** real classes wired together with Ktor `MockEngine` at the network edge,
+  following **kmp-integration-testing** (ignore its Room parts; see §3).
+- **UI tests:** Compose UI tests in `commonTest`, following **kmp-ui-testing**.
+- Tests never call a real backend.
+- A chunk of work is done only when `./gradlew build` passes and the app launches on Android and iOS.
+
+## 7. Commands
+
+Run from `mobile/`:
+
+- `./gradlew build` – compile both targets and run all tests
+- `./gradlew :androidApp:assembleDebug` – build the Android app
+- `./gradlew :shared:testAndroidHostTest` – Android host tests
+- `./gradlew :shared:iosSimulatorArm64Test` – iOS simulator tests
+- iOS app: open `iosApp/` in Xcode and run it from there
+
+(Module names change once `app-scaffolding` restructures the build; update this section then.)
+
+## 8. Configuration and secrets
+
+- `local.properties` and any secret files are git-ignored. **Never print or commit secrets**
+  (API keys, OAuth client IDs, signing material, `google-services.json`, `GoogleService-Info.plist`).
+- New configuration values follow **kmp-di-koin**. Their names and defaults are decisions: ask.
+
+## 9. Git workflow
+
+- Solo project: work directly on `main`.
+- **As soon as a logical chunk of work is done and `./gradlew build` passes, suggest a commit
+  right away.** Give the message and the files it includes. **Don't run `git commit`.** I review
+  it first, and you commit only if I explicitly approve that commit.
+- **Never suggest a commit while anything is broken**: no compilation errors, no failing tests,
+  no skipped failing tests.
+- **Never push.** Pushing is mine.
+- Message style follows the existing history: imperative mood, capitalized, no type prefix, no
+  trailing period, a subject of at most ~72 characters, and the verb chosen by the kind of change
+  (`Add`, `Fix`, `Update`, `Refactor`, `Remove`, `Rename`, `Test`, `Migrate`). Add a body only when
+  the "why" isn't obvious. Examples from the history:
+  - `Add Compose Multiplatform mobile project from template`
+  - `Fix AGP version, add skills`
+
+## 10. Skills map
+
+Project skills live in `.claude/skills/`. Invoke the matching skill before you do the work.
+Sections 1–9 override a skill wherever they disagree.
+
+| Skill | Invoke when |
+|---|---|
+| `kmp-module-structure` | Setting up or changing the project layout, deciding where code lives, adding a dependency, touching Gradle settings, build-logic or the version catalog |
+| `kmp-di-koin` | Setting up Koin, defining a module, providing a ViewModel or repository, starting Koin on Android / iOS |
+| `kmp-data-layer` | Data sources, repositories, mappers, the Ktor `HttpClient`, token handling (no Room, no offline-first: §3) |
+| `kmp-error-handling` | Result wrapper, error types, mapping and handling failures |
+| `kmp-presentation-mvi` | ViewModels, screen state / actions / events, Root/Screen composables, UiText (only once the presentation pattern is decided: §3) |
+| `kmp-navigation` | Routes, nav graphs, bottom navigation, navigating between screens (only once the navigation library is decided: §3) |
+| `kmp-compose-architecture` | Screen structure, state ownership, side effects, lazy layouts, recomposition |
+| `kmp-compose-components` | Any non-screen composable: design-system components, previews, theme usage, string resources |
+| `kmp-unit-testing` | Unit tests for ViewModels, validators, mappers, use cases |
+| `kmp-integration-testing` | Tests crossing the network edge with `MockEngine` |
+| `kmp-ui-testing` | Compose UI tests and feature E2E tests |
+| `figma:figma-design-to-code` | Before reading any Figma node to implement it (`get_design_context`) |
